@@ -75,7 +75,7 @@ RewriteRule . /index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
-    Header always append X-Frame-Options SAMEORIGIN
+    Header always set X-Frame-Options SAMEORIGIN
     
     Header always set X-Content-Type-Options nosniff
     
@@ -86,6 +86,9 @@ RewriteRule . /index.html [L]
 
 <IfModule mod_headers.c>
     <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "^sw\.js$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
 </IfModule>

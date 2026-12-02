@@ -4,15 +4,11 @@ import './index.css'
 
 createRoot(document.getElementById("root")!).render(<App />);
 
-// Register Service Worker for PWA
+// Clean up any legacy Service Worker registration so HTML and real-time CRM availability stay fresh.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('SW registered: ', registration);
-      })
-      .catch((registrationError) => {
-        console.log('SW registration failed: ', registrationError);
-      });
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+      .catch(() => {});
   });
 }

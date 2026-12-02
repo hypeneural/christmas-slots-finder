@@ -32,9 +32,24 @@ test('escape and decode HTML',()=>{
   const html=renderPage(source,'/',other);assert.ok(html.includes('A &amp; &quot;B&quot; &lt;C&gt;'));validatePage(html,'/',other);
 });
 test('rewrite config and fallback',async()=>{
-  const rules=await readFile('.htaccess','utf8');assert.equal(renderApache(rules,cfg),rules);
+  const rules=await readFile('.htaccess','utf8'),rendered=renderApache(rules,cfg);
+  assert.equal(rendered,rules.replace(/\r\n/g,'\n'));
+  assert.equal(renderApache(rendered,cfg),rendered);
   for(const route of routes.filter(r=>r!=='/'))assert.ok(rules.includes('RewriteRule ^'+route.slice(1)+'/?$ _pages/'+route.slice(1)+'.html [L]'));
   assert.ok(rules.includes('RewriteRule . /index.html [L]'));
+  assert.ok(rules.includes('Header always set X-Frame-Options SAMEORIGIN'));
+  assert.ok(!rules.includes('Header always append X-Frame-Options'));
+  assert.ok(rules.includes('<FilesMatch "^sw\\.js$">'));
+});
+
+test('mobile viewport, robots.txt and legacy SW retirement',async()=>{
+  assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(\.0)?/i.test(source));
+  assert.ok(source.includes('viewport-fit=cover'));
+  const robots=await readFile('public/robots.txt','utf8');
+  assert.ok(robots.includes('Allow: /')&&robots.includes('Disallow: /_pages/'));
+  const sw=await readFile('public/sw.js','utf8');
+  assert.ok(sw.includes('fotos-natal-v1')&&sw.includes('unregister()'));
+  assert.ok(!sw.includes('/static/js/bundle.js')&&!sw.includes("addEventListener('fetch'"));
 });
 
 test('four individual 1200x630 artworks and matching tracked dist',async()=>{

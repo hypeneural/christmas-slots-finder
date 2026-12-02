@@ -60,6 +60,6 @@ function jpegDimensions(b){if(b[0]!==255||b[1]!==216||b[b.length-2]!==255||b[b.l
 
 function validateImage(bytes,d){const dims=jpegDimensions(bytes);if(bytes.length>=300000||dims.width!==d.width||dims.height!==d.height)throw Error("Invalid image budget/dimensions "+d.image);return {...dims,bytes:bytes.length};}
 
-function renderApache(template,cfg){const {routes}=validateConfig(cfg);const block=["# social-preview:routes:start",...routes.filter(r=>r!=="/").map(r=>`RewriteRule ^${r.slice(1)}/?$ _pages/${r.slice(1)}.html [L]`),"# social-preview:routes:end"].join("\n");if(!template.includes("# social-preview:routes:start")||!template.includes("# social-preview:routes:end"))throw Error("Missing Apache markers");return template.replace(/# social-preview:routes:start[\s\S]*?# social-preview:routes:end/,()=>block);}
+function renderApache(template,cfg){const {routes}=validateConfig(cfg);const normalized=template.replace(/\r\n/g,"\n");const block=["# social-preview:routes:start",...routes.filter(r=>r!=="/").map(r=>`RewriteRule ^${r.slice(1)}/?$ _pages/${r.slice(1)}.html [L]`),"# social-preview:routes:end"].join("\n");if(!normalized.includes("# social-preview:routes:start")||!normalized.includes("# social-preview:routes:end"))throw Error("Missing Apache markers");return normalized.replace(/# social-preview:routes:start[\s\S]*?# social-preview:routes:end/,()=>block);}
 
 export { metadata,validateConfig,renderPage,validatePage,jpegDimensions,validateImage,renderApache,utf8Bytes };
