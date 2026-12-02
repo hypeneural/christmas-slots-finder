@@ -3,27 +3,43 @@
   "siteName": "Estúdio Evydência",
   "locale": "pt_BR",
   "defaults": {
-    "image": "/og/natal-2026/christmas-hero-4e768156.jpg",
-    "width": 1920,
-    "height": 1080,
-    "imageAlt": "Imagem natalina utilizada no site de horários da Evydência"
+    "image": "/og/natal-2026/geral-69fc727e.jpg",
+    "width": 1200,
+    "height": 630,
+    "imageAlt": "Fotos de Natal 2026 — escolha seu horário no Estúdio Evydência"
   },
   "routes": {
     "/": {
       "title": "Fotos de Natal 2026 | Horários",
-      "description": "Confira os horários de Natal e Ano Novo no estúdio Evydência, em Tijucas."
+      "description": "Confira os horários de Natal e Ano Novo no estúdio Evydência, em Tijucas.",
+      "image": "/og/natal-2026/geral-69fc727e.jpg",
+      "width": 1200,
+      "height": 630,
+      "imageAlt": "Fotos de Natal 2026 — escolha seu horário no Estúdio Evydência"
     },
     "/ho-ho-ho": {
       "title": "Ho Ho Ho | Escolha seu horário",
-      "description": "Confira os horários para suas fotos de Natal do pacote Ho Ho Ho em Tijucas."
+      "description": "Confira os horários para suas fotos de Natal do pacote Ho Ho Ho em Tijucas.",
+      "image": "/og/natal-2026/ho-ho-ho-65b4d481.jpg",
+      "width": 1200,
+      "height": 630,
+      "imageAlt": "Pacote Ho Ho Ho — escolha seu horário"
     },
     "/entao-e-natal": {
       "title": "Então é Natal | Escolha seu horário",
-      "description": "Confira os horários para suas fotos do pacote Então é Natal em Tijucas."
+      "description": "Confira os horários para suas fotos do pacote Então é Natal em Tijucas.",
+      "image": "/og/natal-2026/entao-e-natal-e94f3c13.jpg",
+      "width": 1200,
+      "height": 630,
+      "imageAlt": "Pacote Então é Natal — escolha seu horário"
     },
     "/boas-festas": {
       "title": "Boas Festas | Escolha seu horário",
-      "description": "Confira os horários para suas fotos do pacote Boas Festas em Tijucas."
+      "description": "Confira os horários para suas fotos do pacote Boas Festas em Tijucas.",
+      "image": "/og/natal-2026/boas-festas-9359fa66.jpg",
+      "width": 1200,
+      "height": 630,
+      "imageAlt": "Pacote Boas Festas — escolha seu horário"
     }
   }
 }

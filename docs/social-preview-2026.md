@@ -1,5 +1,5 @@
 # Social previews — Natal 2026
-Static HTML per public route, same React app and CRM API. No user-agent branching. Existing site hero is a shared JPEG fallback (1920×1080, 244894 bytes); replace image, dimensions and alt per route in config/social-preview.json once approved individual assets exist. Do not claim this is a package-specific photograph.
+Static HTML per public route, same React app and CRM API. No user-agent branching. Four approved, text-first Christmas artwork JPEGs are now mapped individually to the general page and three package routes. All are 1200×630, based on studio decor references, without people; these are generated promotional artwork, not documentary photographs. The old hero is retained for existing cached links.
 Sources: https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews ; https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers ; https://ogp.me/
 Meta: head within first 300 KB, nonempty title/description/url, absolute image under 600 KB, width >=300px, aspect <=4:1. Internal target: JPEG <300000 bytes. Preview display is not guaranteed.
 ## Release
@@ -12,4 +12,12 @@ The configuration controls route metadata and generated Apache mapping. Semantic
 Production diagnostic uses concurrency 4, collects all failures, reports response time, encoding, image cache, WhatsApp Android/iOS/Web and Facebook user agents, UTM/slash variants, Facebook Range GET (200 or 206), and missing image 404. Test actual WhatsApp composer and delivery after authorized deploy; Meta advises checking markup if the preview fails to appear within 10 seconds. Facebook Sharing Debugger is not WhatsApp certification. https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers
 
 ## Approved artwork import
-Run from the repository root on the PR branch: `node scripts/import-social-artwork.mjs <directory-containing-manifest-and-JPEGs>`. This imports the four approved 1200×630 JPEGs from an external bundle, verifies route mapping, exact Git blob SHA, byte count, dimensions and distinct image URLs, then writes public and tracked dist files and renders all HTML with the existing social engine. No CRM or server changes. The importer is installed before the artwork bundle is imported: the shared image remains active until the binary files are actually present. Run `npm run test:social` and a fresh `npm run build`, inspect git diff and commit all artwork/config/generated files together. Do not publish partial changes.
+Run from the repository root on the PR branch: `node scripts/import-social-artwork.mjs <directory-containing-manifest-and-JPEGs>`. This imports the four approved 1200×630 JPEGs from an external bundle, verifies route mapping, exact Git blob SHA, byte count, dimensions and distinct image URLs, then writes public and tracked dist files and renders all HTML with the existing social engine. No CRM or server changes. The initial artwork bundle has been imported into public/og/natal-2026 and tracked dist/og/natal-2026; the importer remains available for future updates. Run `npm run test:social` and a fresh `npm run build`, inspect git diff and commit all artwork/config/generated files together. Do not publish partial changes.
+
+## Active image inventory
+| Route | Filename | Bytes |
+| --- | --- | ---: |
+| / | geral-69fc727e.jpg | 244151 |
+| /ho-ho-ho | ho-ho-ho-65b4d481.jpg | 246196 |
+| /entao-e-natal | entao-e-natal-e94f3c13.jpg | 243184 |
+| /boas-festas | boas-festas-9359fa66.jpg | 247094 |

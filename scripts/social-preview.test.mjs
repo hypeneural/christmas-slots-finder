@@ -24,7 +24,7 @@ for(const [path,d] of images)test('JPEG fingerprint '+path,async()=>{
 });
 test('reject unsafe path and duplicate title',()=>{
   assert.throws(()=>metadata('/unknown',cfg));
-  assert.throws(()=>metadata('/',{...cfg,defaults:{...cfg.defaults,image:'/og/../secret.jpg'}}));
+  assert.throws(()=>metadata('/',{...cfg,routes:{...cfg.routes,'/':{...cfg.routes['/'],image:'/og/../secret.jpg'}}}));
   assert.throws(()=>validateConfig({...cfg,routes:{...cfg.routes,'/new':cfg.routes['/']}}));
 });
 test('escape and decode HTML',()=>{
@@ -35,4 +35,15 @@ test('rewrite config and fallback',async()=>{
   const rules=await readFile('.htaccess','utf8');assert.equal(renderApache(rules,cfg),rules);
   for(const route of routes.filter(r=>r!=='/'))assert.ok(rules.includes('RewriteRule ^'+route.slice(1)+'/?$ _pages/'+route.slice(1)+'.html [L]'));
   assert.ok(rules.includes('RewriteRule . /index.html [L]'));
+});
+
+test('four individual 1200x630 artworks and matching tracked dist',async()=>{
+  assert.equal(images.size,4);
+  for(const route of routes){
+    const d=metadata(route,cfg);
+    assert.equal(d.width,1200);assert.equal(d.height,630);
+    const html=await readFile(route==='/'?'dist/index.html':'dist/_pages/'+route.slice(1)+'.html','utf8');
+    validatePage(html,route,cfg);
+    assert.deepEqual(await readFile('public'+d.image),await readFile('dist'+d.image));
+  }
 });
