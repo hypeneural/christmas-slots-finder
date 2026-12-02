@@ -10,20 +10,20 @@
   },
   "routes": {
     "/": {
-      "title": "Fotos de Natal em Tijucas | Horários",
-      "description": "Confira os horários e agende suas fotos de Natal e Ano Novo na Evydência."
+      "title": "Fotos de Natal 2026 | Horários",
+      "description": "Confira os horários de Natal e Ano Novo no estúdio Evydência, em Tijucas."
     },
     "/ho-ho-ho": {
-      "title": "Ho Ho Ho | Horários de Natal",
-      "description": "Escolha o horário das suas fotos do pacote Ho Ho Ho em Tijucas."
+      "title": "Ho Ho Ho | Escolha seu horário",
+      "description": "Confira os horários para suas fotos de Natal do pacote Ho Ho Ho em Tijucas."
     },
     "/entao-e-natal": {
-      "title": "Então é Natal | Horários disponíveis",
-      "description": "Confira os horários do pacote Então é Natal e agende suas fotos."
+      "title": "Então é Natal | Escolha seu horário",
+      "description": "Confira os horários para suas fotos do pacote Então é Natal em Tijucas."
     },
     "/boas-festas": {
-      "title": "Boas Festas | Horários disponíveis",
-      "description": "Escolha seu horário para o pacote Boas Festas na Evydência."
+      "title": "Boas Festas | Escolha seu horário",
+      "description": "Confira os horários para suas fotos do pacote Boas Festas em Tijucas."
     }
   }
 }

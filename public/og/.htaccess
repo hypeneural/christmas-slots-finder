@@ -1,0 +1,10 @@
+# Content-addressed social images; never overwrite versioned bytes.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "-[0-9a-f]{8}\.jpg$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>

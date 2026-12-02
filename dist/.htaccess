@@ -1,8 +1,9 @@
 RewriteEngine On
-# Same route-specific HTML for humans and crawlers.
+# social-preview:routes:start
 RewriteRule ^ho-ho-ho/?$ _pages/ho-ho-ho.html [L]
 RewriteRule ^entao-e-natal/?$ _pages/entao-e-natal.html [L]
 RewriteRule ^boas-festas/?$ _pages/boas-festas.html [L]
+# social-preview:routes:end
 # Missing static resources must not return SPA HTML.
 RewriteRule ^(?:og|assets|_pages)/ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f

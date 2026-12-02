@@ -1,28 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { metadata, renderPage, validatePage, jpegDimensions } from './social-preview-lib.mjs';
+import { createHash } from 'node:crypto';
+import { metadata,validateConfig,renderPage,validatePage,validateImage,renderApache } from './social-preview-lib.mjs';
 const cfg=JSON.parse(await readFile('config/social-preview.json','utf8'));
 const source=await readFile('index.html','utf8');
-test('four canonical routes, unique titles and descriptions',()=>{
-  assert.equal(Object.keys(cfg.routes).length,4);
-  for(const field of ['title','description','url'])assert.equal(new Set(Object.keys(cfg.routes).map(r=>metadata(r,cfg)[field])).size,4);
+const {routes,images}=validateConfig(cfg);
+test('campaign routes',()=>assert.deepEqual(routes,['/','/ho-ho-ho','/entao-e-natal','/boas-festas']));
+for(const route of routes)test('HTML semantics and idempotence '+route,()=>{
+  const html=renderPage(source,route,cfg),d=validatePage(html,route,cfg);
+  assert.equal(html,renderPage(html,route,cfg));
+  assert.ok(d.headBytes<16000);
+  assert.ok(html.includes('/src/main.tsx'));
+  validatePage(html.replace(/<meta property="([^"]+)" content="([^"]*)" \/>/g,"<meta content='$2' property='$1'>"),route,cfg);
+  assert.throws(()=>validatePage(html.replace('</head>','<meta property="og:title" content="duplicate" /></head>'),route,cfg));
+  assert.throws(()=>validatePage('é'.repeat(150001)+html,route,cfg));
+  assert.throws(()=>validatePage(html.replace('property="og:image:width"','property="og:wrong"'),route,cfg));
 });
-for(const route of Object.keys(cfg.routes)){
-  test('HTML metadata and repeat generation '+route,()=>{
-    const result=renderPage(source,route,cfg);
-    validatePage(result,route,cfg);validatePage(renderPage(result,route,cfg),route,cfg);
-    assert.ok(result.includes('/src/main.tsx'));
-  });
-  test('versioned JPEG '+route,async()=>{
-    const d=metadata(route,cfg), image=await readFile('public'+d.image);
-    assert.ok(image.length<300000);assert.deepEqual(jpegDimensions(image),{width:d.width,height:d.height});
-  });
-}
-test('reject unknown route and unsafe image path',()=>{
-  assert.throws(()=>metadata('/unknown',cfg));assert.throws(()=>metadata('/',{...cfg,defaults:{...cfg.defaults,image:'/og/../secret.jpg'}}));
+for(const [path,d] of images)test('JPEG fingerprint '+path,async()=>{
+  const bytes=await readFile('public'+path);validateImage(bytes,d);
+  const hash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,8);
+  assert.ok(path.endsWith('-'+hash+'.jpg'));assert.throws(()=>validateImage(bytes.subarray(0,bytes.length-2),d));
 });
-test('HTML escape',()=>{
+test('reject unsafe path and duplicate title',()=>{
+  assert.throws(()=>metadata('/unknown',cfg));
+  assert.throws(()=>metadata('/',{...cfg,defaults:{...cfg.defaults,image:'/og/../secret.jpg'}}));
+  assert.throws(()=>validateConfig({...cfg,routes:{...cfg.routes,'/new':cfg.routes['/']}}));
+});
+test('escape and decode HTML',()=>{
   const other={...cfg,routes:{...cfg.routes,'/':{...cfg.routes['/'],title:'A & "B" <C>'}}};
-  assert.ok(renderPage(source,'/',other).includes('A &amp; &quot;B&quot; &lt;C&gt;'));
+  const html=renderPage(source,'/',other);assert.ok(html.includes('A &amp; &quot;B&quot; &lt;C&gt;'));validatePage(html,'/',other);
+});
+test('rewrite config and fallback',async()=>{
+  const rules=await readFile('.htaccess','utf8');assert.equal(renderApache(rules,cfg),rules);
+  for(const route of routes.filter(r=>r!=='/'))assert.ok(rules.includes('RewriteRule ^'+route.slice(1)+'/?$ _pages/'+route.slice(1)+'.html [L]'));
+  assert.ok(rules.includes('RewriteRule . /index.html [L]'));
 });
