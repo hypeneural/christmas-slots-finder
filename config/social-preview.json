@@ -1,0 +1,29 @@
+{
+  "origin": "https://horarios.fotosdenatal.com",
+  "siteName": "Estúdio Evydência",
+  "locale": "pt_BR",
+  "defaults": {
+    "image": "/og/natal-2026/christmas-hero-4e768156.jpg",
+    "width": 1920,
+    "height": 1080,
+    "imageAlt": "Imagem natalina utilizada no site de horários da Evydência"
+  },
+  "routes": {
+    "/": {
+      "title": "Fotos de Natal em Tijucas | Horários",
+      "description": "Confira os horários e agende suas fotos de Natal e Ano Novo na Evydência."
+    },
+    "/ho-ho-ho": {
+      "title": "Ho Ho Ho | Horários de Natal",
+      "description": "Escolha o horário das suas fotos do pacote Ho Ho Ho em Tijucas."
+    },
+    "/entao-e-natal": {
+      "title": "Então é Natal | Horários disponíveis",
+      "description": "Confira os horários do pacote Então é Natal e agende suas fotos."
+    },
+    "/boas-festas": {
+      "title": "Boas Festas | Horários disponíveis",
+      "description": "Escolha seu horário para o pacote Boas Festas na Evydência."
+    }
+  }
+}

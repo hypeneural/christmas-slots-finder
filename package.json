@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "build": "vite build && node scripts/generate-social-preview.mjs",
+    "build:dev": "vite build --mode development && node scripts/generate-social-preview.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:social": "node --test scripts/social-preview.test.mjs",
+    "check:social:production": "node scripts/check-social-production.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
