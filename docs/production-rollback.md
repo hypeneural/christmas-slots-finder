@@ -16,8 +16,16 @@ Execute o rollback imediatamente diante de qualquer um dos cenários abaixo:
 
 ---
 
-## 2. Backup Verificado de `2026-12-02`
+## 2. Backups Verificados de `2026-12-02`
 
+### Backup mais recente (pré-fix `sw.js` e sincronização de bundles `main` — `23:08`)
+- **Arquivo de backup**: `<VHOST_ROOT>/horarios-backups/horarios-pre-sw-fix-20261202-230814.tar.gz`
+  - Permissão: `0600` (fora do document root público)
+  - Tamanho: `1.932.152 bytes` (38 entradas: `dist/` completo pós-deploy social + `.htaccess` pai)
+  - SHA-256: `f63d468242c696472a2f4a06e0c11d980c4502a946626cc972a061089df0c885`
+- **Manifesto**: `<VHOST_ROOT>/horarios-backups/horarios-pre-sw-fix-20261202-230814.manifest.txt` (`0600`, SHA-256 `b0122272a4e7204f47f0d236142aad60c5610328838ce3e45b6ab6bdaf99aeb1`)
+
+### Backup baseline original (pré-deploy social — `18:30`)
 - **Arquivo de backup**: `<VHOST_ROOT>/horarios-backups/horarios-pre-social-preview-20261202-183025.tar.gz`
   - Permissão: `0600` (fora do document root público)
   - Tamanho: `709.008 bytes` (25 entradas: `horarios.fotosdenatal.com/dist/` completo + `horarios.fotosdenatal.com/.htaccess`)
