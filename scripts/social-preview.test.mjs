@@ -49,7 +49,7 @@ test('mobile viewport, robots.txt and legacy SW retirement',async()=>{
   assert.ok(robots.includes('Allow: /')&&robots.includes('Disallow: /_pages/'));
   const sw=await readFile('public/sw.js','utf8');
   assert.ok(sw.includes('fotos-natal-v1')&&sw.includes('unregister()'));
-  assert.ok(!sw.includes('/static/js/bundle.js')&&!sw.includes("addEventListener('fetch'"));
+  assert.ok(!sw.includes('/static/js/bundle.js')&&!sw.includes("addEventListener('fetch'")&&!sw.includes('clients.claim'));
 });
 
 test('four individual 1200x630 artworks and matching tracked dist',async()=>{
